@@ -57,6 +57,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.text.style.TextOverflow
@@ -172,6 +173,7 @@ fun SearchAttributes(
     val context = LocalContext.current
     val focusManager = LocalFocusManager.current
     val focusRequester = remember { FocusRequester() }
+    val resources = LocalResources.current
 
     var iconSelected by rememberSaveable { mutableStateOf(SearchType.Search) }
     var isCheckedAvatar by rememberSaveable { mutableStateOf(false) }
@@ -257,7 +259,7 @@ fun SearchAttributes(
                                     toast?.cancel()
                                     toast = Toast.makeText(
                                         context,
-                                        context.getString(R.string.examples_toast_avatar_clicked),
+                                        resources.getString(R.string.examples_toast_avatar_clicked),
                                         Toast.LENGTH_SHORT,
                                     )
                                     toast?.show()
@@ -662,6 +664,7 @@ private fun SearchExamplesComponentList(
     query: String,
 ) {
     val context = LocalContext.current
+    val resources = LocalResources.current
 
     var toast: Toast? = null
 
@@ -674,7 +677,7 @@ private fun SearchExamplesComponentList(
                         toast?.cancel()
                         toast = Toast.makeText(
                             context,
-                            context.getString(resource),
+                            resources.getString(resource),
                             Toast.LENGTH_SHORT,
                         )
                         toast?.show()
