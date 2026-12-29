@@ -11,6 +11,7 @@ android {
 
     defaultConfig {
         compileSdk = 36
+        compileSdkMinor = 1
         minSdk = 28
         targetSdk = 36
     }
